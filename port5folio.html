@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Nayeem | Portfolio Tour</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      --ink: #18233a;
+      --muted: #66738a;
+      --purple: #7857ff;
+      --pink: #ff78b7;
+      --mint: #8ff4d2;
+      --card: rgba(255,255,255,.78);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, #ffe0f0 0, transparent 28%),
+        radial-gradient(circle at 85% 15%, #d8d2ff 0, transparent 30%),
+        radial-gradient(circle at 70% 90%, #c9fff0 0, transparent 32%),
+        #f7f8ff;
+    }
+
+    /* Floating background bubbles */
+    .bubble {
+      position: fixed;
+      z-index: -1;
+      border-radius: 50%;
+      opacity: .45;
+      filter: blur(1px);
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    .b1 { width: 180px; height: 180px; background: #ffaad1; top: 18%; left: -50px; }
+    .b2 { width: 120px; height: 120px; background: #9cebd8; top: 60%; right: 6%; animation-delay: -3s; }
+    .b3 { width: 90px; height: 90px; background: #b5a7ff; top: 78%; left: 16%; animation-delay: -6s; }
+    .b4 { width: 60px; height: 60px; background: #ffd77c; top: 12%; right: 20%; animation-delay: -2s; }
+    @keyframes float {
+      from { transform: translate(0, 0) rotate(0deg); }
+      to { transform: translate(30px, -45px) rotate(25deg); }
+    }
+
+    .topbar {
+      width: min(1120px, 92%);
+      margin: 24px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 900; font-size: 1.1rem; }
+    .brand span { color: var(--purple); }
+    .pill {
+      border: 1px solid rgba(120,87,255,.18);
+      background: rgba(255,255,255,.65);
+      padding: 9px 15px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    main { width: min(1120px, 92%); margin: 0 auto 70px; }
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 30px;
+      padding: 35px 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--purple);
+      font-weight: 800;
+      box-shadow: 0 8px 24px #44347712;
+    }
+    h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: .98;
+      letter-spacing: -4px;
+      margin: 22px 0 18px;
+    }
+    h1 span { color: var(--purple); }
+    .intro { max-width: 590px; color: var(--muted); font-size: 1.12rem; line-height: 1.8; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 19px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: .2s transform, .2s box-shadow;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px #44347720; }
+    .primary { color: white; background: linear-gradient(135deg, var(--purple), #a06cff); }
+    .secondary { color: var(--ink); background: white; }
+
+    .guide-area { min-height: 390px; position: relative; display: grid; place-items: center; }
+    .orbit {
+      width: min(340px, 80vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff, #eeeaff);
+      box-shadow: inset -18px -20px 45px #c7beef55, 0 30px 70px #55418c20;
+      position: absolute;
+      animation: bob 4s ease-in-out infinite;
+    }
+    @keyframes bob { 50% { transform: translateY(-12px); } }
+
+    /* CSS-made cute 3D-ish guide */
+    .avatar {
+      position: relative;
+      width: 190px;
+      height: 260px;
+      z-index: 2;
+      animation: guideBob 2.5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    @keyframes guideBob { 50% { transform: translateY(-9px) rotate(1deg); } }
+    .head {
+      position: absolute;
+      width: 148px; height: 145px;
+      top: 0; left: 21px;
+      border-radius: 48% 48% 45% 45%;
+      background: linear-gradient(145deg, #ffd7b0, #f6a978);
+      box-shadow: inset -12px -10px 0 #df8f6a55, 5px 12px 0 #bd6f5a30;
+      z-index: 3;
+    }
+    .hair {
+      position: absolute; top: -8px; left: 17px;
+      width: 150px; height: 62px;
+      border-radius: 70% 50% 25% 30%;
+      background: linear-gradient(135deg, #273047, #101827);
+      transform: rotate(-5deg);
+      z-index: 4;
+    }
+    .hair:after {
+      content: ""; position: absolute; width: 55px; height: 37px;
+      background: #202a40; border-radius: 50%; top: 28px; left: 3px;
+      transform: rotate(-30deg);
+    }
+    .ear { position: absolute; width: 25px; height: 35px; background: #f2a477; border-radius: 50%; top: 58px; }
+    .ear.left { left: 11px; } .ear.right { right: 11px; }
+    .eye { position: absolute; top: 67px; width: 11px; height: 15px; border-radius: 50%; background: #253047; z-index: 5; }
+    .eye.left { left: 48px; } .eye.right { right: 48px; }
+    .cheek { position: absolute; top: 91px; width: 22px; height: 11px; border-radius: 50%; background: #f27e86; opacity: .55; z-index: 5; }
+    .cheek.left { left: 27px; } .cheek.right { right: 27px; }
+    .smile {
+      position: absolute; top: 91px; left: 65px; width: 20px; height: 11px;
+      border-bottom: 3px solid #9c4f52; border-radius: 0 0 50% 50%; z-index: 5;
+    }
+    .body {
+      position: absolute; width: 118px; height: 112px; left: 36px; top: 137px;
+      border-radius: 38px 38px 24px 24px;
+      background: linear-gradient(135deg, #8b70ff, #6245d9);
+      box-shadow: inset -12px -12px 0 #3925a644, 4px 12px 0 #5137b533;
+      z-index: 2;
+    }
+    .shirt { position: absolute; top: 0; left: 45px; width: 30px; height: 42px; background: #fff; clip-path: polygon(0 0,100% 0,50% 100%); }
+    .arm {
+      position: absolute; width: 28px; height: 82px; border-radius: 20px;
+      background: linear-gradient(135deg, #ffd7b0, #f6a978); top: 145px; z-index: 1;
+    }
+    .arm.left { left: 19px; transform: rotate(18deg); }
+    .arm.right { right: 12px; transform: rotate(-50deg); transform-origin: top; animation: wave 1s ease-in-out infinite alternate; }
+    @keyframes wave { to { transform: rotate(-85deg); } }
+    .leg { position: absolute; top: 229px; width: 35px; height: 31px; background: #26314a; border-radius: 10px 10px 15px 15px; }
+    .leg.left { left: 51px; } .leg.right { right: 49px; }
+
+    .speech {
+      position: absolute; right: -12px; top: 55px; max-width: 205px;
+      background: white; padding: 14px 17px; border-radius: 18px 18px 4px 18px;
+      box-shadow: 0 15px 35px #44347720; font-weight: 800; line-height: 1.45;
+      transform: rotate(2deg); z-index: 5;
+    }
+    .speech small { display: block; color: var(--purple); margin-top: 5px; }
+
+    section { scroll-margin-top: 30px; }
+    .section-heading { margin: 70px 0 24px; }
+    .section-heading .tag { color: var(--purple); font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: .76rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 6px 0; letter-spacing: -1.5px; }
+    .section-heading p { color: var(--muted); margin: 5px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card {
+      background: var(--card); border: 1px solid #fff; border-radius: 22px; padding: 23px;
+      box-shadow: 0 15px 40px #43346b0c; backdrop-filter: blur(12px);
+      transition: .2s transform;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .icon { font-size: 1.8rem; }
+    .card h3 { margin: 12px 0 7px; }
+    .card p { color: var(--muted); line-height: 1.65; margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .chip { padding: 8px 12px; border-radius: 999px; background: #eeeaff; color: #5c45c4; font-weight: 800; font-size: .86rem; }
+    .timeline { display: grid; gap: 14px; }
+    .event { display: flex; gap: 15px; align-items: flex-start; }
+    .event-dot { width: 13px; height: 13px; margin-top: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 6px #ff78b722; }
+    .friends { display: flex; gap: 12px; flex-wrap: wrap; }
+    .friend { background: white; border-radius: 16px; padding: 14px 18px; font-weight: 900; box-shadow: 0 10px 25px #43346b0c; }
+    .contact { text-align: center; padding: 42px 20px; border-radius: 28px; background: linear-gradient(135deg, #e8e2ff, #ffe3f1); }
+    footer { text-align: center; color: var(--muted); padding: 30px 0 10px; }
+
+    /* Welcome screen */
+    .welcome {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      padding: 20px; background: rgba(244,242,255,.88); backdrop-filter: blur(14px);
+      transition: .5s ease;
+    }
+    .welcome.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+    .welcome-box {
+      width: min(460px, 100%); background: white; padding: 35px; border-radius: 28px;
+      text-align: center; box-shadow: 0 25px 80px #44347725;
+    }
+    .welcome-box .emoji { font-size: 3rem; }
+    .welcome-box h2 { font-size: 2rem; }
+    .welcome-box p { color: var(--muted); line-height: 1.6; }
+    input {
+      width: 100%; margin: 10px 0 14px; border: 2px solid #eeeaff; border-radius: 14px;
+      padding: 14px 16px; font: inherit; outline: none;
+    }
+    input:focus { border-color: var(--purple); }
+    .welcome-box .button { width: 100%; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 15px; }
+      .hero-copy { text-align: center; }
+      .intro { margin: auto; }
+      .actions { justify-content: center; }
+      .guide-area { min-height: 360px; }
+      .speech { right: 0; }
+      .grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubble b1"></div><div class="bubble b2"></div>
+  <div class="bubble b3"></div><div class="bubble b4"></div>
+
+  <div class="welcome" id="welcome">
+    <div class="welcome-box">
+      <div class="emoji">🧭✨</div>
+      <h2>Hey there, explorer!</h2>
+      <p>Your tiny portfolio guide is ready. What should I call you?</p>
+      <form id="nameForm">
+        <input id="visitorName" type="text" placeholder="Enter your name" maxlength="24" required />
+        <button class="button primary" type="submit">Start the tour 🚀</button>
+      </form>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">Nayeem<span>.</span></div>
+    <div class="pill">🎓 B.Tech · Information Technology</div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">👋 Welcome to my little corner of the web</div>
+        <h1>Abdul<br><span>Nayeem</span></h1>
+        <p class="intro">
+          B.Tech IT student, curious builder, and lifelong learner exploring software
+          engineering, DevOps, cybersecurity, and full-stack development.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#skills">Take the tour ↓</a>
+          <a class="button secondary" href="#contact">Say hello ✉️</a>
+        </div>
+      </div>
+
+      <div class="guide-area">
+        <div class="orbit"></div>
+        <div class="avatar" aria-label="Cute animated portfolio guide">
+          <div class="hair"></div>
+          <div class="head">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="eye left"></div><div class="eye right"></div>
+            <div class="cheek left"></div><div class="cheek right"></div>
+            <div class="smile"></div>
+          </div>
+          <div class="arm left"></div><div class="arm right"></div>
+          <div class="body"><div class="shirt"></div></div>
+          <div class="leg left"></div><div class="leg right"></div>
+        </div>
+        <div class="speech" id="speech">
+          Hi, explorer! I’m your guide.
+          <small>Let’s meet Nayeem 👇</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-heading">
+        <div class="tag">Stop 01 · The toolkit</div>
+        <h2 id="skillsTitle">Skills & interests</h2>
+        <p>Things Nayeem is learning, building, and getting curious about.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">💻</div>
+          <h3>Full-Stack Development</h3>
+          <p>Building the front end, connecting the back end, and making the whole experience work together.</p>
+          <div class="chips"><span class="chip">Web apps</span><span class="chip">Software engineering</span></div>
+        </article>
+        <article class="card">
+          <div class="icon">☁️</div>
+          <h3>DevOps</h3>
+          <p>Exploring the tools and practices that help teams build, ship, and maintain software.</p>
+          <div class="chips"><span class="chip">Automation</span><span class="chip">Cloud curious</span></div>
+        </article>
+        <article class="card">
+          <div class="icon">🛡️</div>
+          <h3>Cybersecurity</h3>
+          <p>Learning how to think defensively and help make digital systems safer.</p>
+          <div class="chips"><span class="chip">Security</span><span class="chip">Always learning</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="section-heading">
+        <div class="tag">Stop 02 · The highlights</div>
+        <h2>Achievements & events</h2>
+        <p>Some memorable milestones from the journey so far.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🏆</div>
+          <h3>Hackathons</h3>
+          <p>Participated in hackathons, collaborated with others, and turned ideas into projects under a deadline.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📄</div>
+          <h3>IEEE Paper</h3>
+          <p>Contributed to an IEEE paper—an opportunity to explore a topic more deeply and share the work.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚀</div>
+          <h3>Dongle Enterprises</h3>
+          <p>Recognizing involvement and experience connected with Dongle Enterprises.</p>
+        </article>
+      </div>
+      <div class="card" style="margin-top:17px">
+        <div class="event">
+          <div class="event-dot"></div>
+          <div><strong>Amity University event</strong><p style="color:var(--muted);margin:4px 0 0">Participated in an event at Amity University and connected with the wider student community.</p></div>
+        </div>
+        <div class="event" style="margin-top:18px">
+          <div class="event-dot" style="background:#8b70ff;box-shadow:0 0 0 6px #8b70ff22"></div>
+          <div><strong>Many more events</strong><p style="color:var(--muted);margin:4px 0 0">Always happy to learn, participate, meet people, and try something new.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="section-heading">
+        <div class="tag">Stop 03 · The learning lab</div>
+        <h2>Courses & growth</h2>
+        <p>Skills grow one course, experiment, and curious question at a time.</p>
+      </div>
+      <div class="card">
+        <div class="chips">
+          <span class="chip">☁️ DevOps</span>
+          <span class="chip">🔐 Cybersecurity</span>
+          <span class="chip">🌐 Full-Stack Development</span>
+          <span class="chip">🧩 Software Engineering</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="friends">
+      <div class="section-heading">
+        <div class="tag">Stop 04 · The crew</div>
+        <h2>Better together</h2>
+        <p>Good friends make every project and event more fun.</p>
+      </div>
+      <div class="friends">
+        <div class="friend">🤝 MD Mussawir</div>
+        <div class="friend">🤝 Karthi</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-heading">
+        <div class="tag">Final stop · Say hello</div>
+      </div>
+      <div class="contact">
+        <div style="font-size:2.4rem">💌</div>
+        <h2>Let’s build something cool.</h2>
+        <p style="color:var(--muted)">Have an idea, opportunity, or just want to talk tech?</p>
+        <!-- Replace the email below with Nayeem's real email address -->
+        <a class="button primary" href="mailto:your.email@example.com">Contact Nayeem</a>
+      </div>
+    </section>
+
+    <footer>Made with curiosity, code & a little bit of ✨</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("nameForm");
+    const input = document.getElementById("visitorName");
+    const welcome = document.getElementById("welcome");
+    const speech = document.getElementById("speech");
+    const skillsTitle = document.getElementById("skillsTitle");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = input.value.trim() || "friend";
+      welcome.classList.add("hidden");
+      speech.innerHTML = `Hey ${escapeHTML(name)}! Ready for the tour? <small>First up: Nayeem’s skills 🧰</small>`;
+      skillsTitle.textContent = `Skills & interests, ${name}`;
+    });
+
+    function escapeHTML(text) {
+      return text.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[char]));
+    }
+
+    const tourLines = [
+      ["Here’s the skills section!", "Full-stack, DevOps, and cyber security 🧰"],
+      ["Look at these milestones!", "Hackathons, an IEEE paper, and events 🏆"],
+      ["Meet the crew!", "Projects are better with friends 🤝"],
+      ["That’s the tour!", "Thanks for exploring Nayeem’s portfolio ✨"]
+    ];
+
+    const sections = ["skills", "achievements", "friends", "contact"];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const index = sections.indexOf(entry.target.id);
+        if (index >= 0) {
+          speech.innerHTML = `${tourLines[index][0]}<small>${tourLines[index][1]}</small>`;
+        }
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(id => observer.observe(document.getElementById(id)));
+  </script>
+</body>
+</html>
